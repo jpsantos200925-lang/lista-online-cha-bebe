@@ -27,8 +27,8 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children
 
     return (
-      <div className="max-w-[480px] mx-auto px-6 w-full h-dvh flex flex-col items-center justify-center gap-5 bg-[#0f0f0f]">
-        <div className="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+      <div className="max-w-[480px] mx-auto px-6 w-full h-dvh flex flex-col items-center justify-center gap-5 bg-[#0f0f14]">
+        <div className="w-14 h-14 rounded-2xl bg-[#ef4444]/10 border border-[#ef4444]/20 flex items-center justify-center text-[#ef4444]">
           <svg
             width="22"
             height="22"
@@ -44,8 +44,8 @@ export default class ErrorBoundary extends Component<Props, State> {
           </svg>
         </div>
         <div className="text-center flex flex-col gap-2">
-          <p className="text-[0.95rem] font-semibold text-[#f0f0f0]">Algo deu errado</p>
-          <p className="text-[0.8rem] text-[#666] leading-relaxed">{this.state.message}</p>
+          <p className="text-[0.95rem] font-semibold text-[#f8fafc]">Algo deu errado</p>
+          <p className="text-[0.8rem] text-[#cbd5e1] leading-relaxed">{this.state.message}</p>
         </div>
         <button
           className="px-5 py-2.5 bg-surface-2 border border-border rounded-lg text-text-2 text-sm font-medium cursor-pointer transition-all hover:border-border-lt hover:text-text-1"

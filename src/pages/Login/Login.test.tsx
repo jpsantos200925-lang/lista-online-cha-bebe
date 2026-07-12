@@ -21,9 +21,9 @@ function setup() {
 }
 
 describe('Login — renderização', () => {
-  it('exibe o título Listou', () => {
+  it('exibe o título Baby Jade', () => {
     setup()
-    expect(screen.getByText('Listou')).toBeInTheDocument()
+    expect(screen.getByText('Baby Jade')).toBeInTheDocument()
   })
 
   it('exibe campos de e-mail e senha', () => {
@@ -74,9 +74,7 @@ describe('Login — submissão bem-sucedida', () => {
     await user.type(screen.getByLabelText(/senha/i), 'senha123')
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
-    await waitFor(() =>
-      expect(mockSignIn).toHaveBeenCalledWith('user@example.com', 'senha123')
-    )
+    await waitFor(() => expect(mockSignIn).toHaveBeenCalledWith('user@example.com', 'senha123'))
   })
 })
 
@@ -102,7 +100,9 @@ describe('Login — estado de loading', () => {
   it('desabilita o botão enquanto submete', async () => {
     let resolve: () => void
     mockSignIn.mockReturnValueOnce(
-      new Promise<void>(r => { resolve = r })
+      new Promise<void>(r => {
+        resolve = r
+      })
     )
     const { user } = setup()
 
@@ -110,9 +110,9 @@ describe('Login — estado de loading', () => {
     await user.type(screen.getByLabelText(/senha/i), 'senha123')
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: /entrando/i })).toBeDisabled()
-    )
-    await act(async () => { resolve!() })
+    await waitFor(() => expect(screen.getByRole('button', { name: /entrando/i })).toBeDisabled())
+    await act(async () => {
+      resolve!()
+    })
   })
 })

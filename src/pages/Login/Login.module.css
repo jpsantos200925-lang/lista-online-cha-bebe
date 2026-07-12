@@ -10,7 +10,7 @@
       color-mix(in srgb, var(--color-primary) 5%, transparent) 0%,
       transparent 60%
     ),
-    #0f0f0f;
+    #0f0f14;
 }
 
 .input:focus {

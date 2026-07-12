@@ -23,8 +23,8 @@ function App() {
         </div>
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          className="counter cursor-pointer"
+          onClick={() => setCount(count => count + 1)}
         >
           Count is {count}
         </button>
@@ -41,13 +41,23 @@ function App() {
           <p>Your questions, answered</p>
           <ul>
             <li>
-              <a href="https://vite.dev/" target="_blank">
+              <a
+                href="https://vite.dev/"
+                target="_blank"
+                className="cursor-pointer"
+                rel="noreferrer"
+              >
                 <img className="logo" src={viteLogo} alt="" />
                 Explore Vite
               </a>
             </li>
             <li>
-              <a href="https://react.dev/" target="_blank">
+              <a
+                href="https://react.dev/"
+                target="_blank"
+                className="cursor-pointer"
+                rel="noreferrer"
+              >
                 <img className="button-icon" src={reactLogo} alt="" />
                 Learn more
               </a>
@@ -62,48 +72,52 @@ function App() {
           <p>Join the Vite community</p>
           <ul>
             <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
+              <a
+                href="https://github.com/vitejs/vite"
+                target="_blank"
+                className="cursor-pointer"
+                rel="noreferrer"
+              >
+                <svg className="button-icon" role="presentation" aria-hidden="true">
                   <use href="/icons.svg#github-icon"></use>
                 </svg>
                 GitHub
               </a>
             </li>
             <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
+              <a
+                href="https://chat.vite.dev/"
+                target="_blank"
+                className="cursor-pointer"
+                rel="noreferrer"
+              >
+                <svg className="button-icon" role="presentation" aria-hidden="true">
                   <use href="/icons.svg#discord-icon"></use>
                 </svg>
                 Discord
               </a>
             </li>
             <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
+              <a
+                href="https://x.com/vite_js"
+                target="_blank"
+                className="cursor-pointer"
+                rel="noreferrer"
+              >
+                <svg className="button-icon" role="presentation" aria-hidden="true">
                   <use href="/icons.svg#x-icon"></use>
                 </svg>
                 X.com
               </a>
             </li>
             <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
+              <a
+                href="https://bsky.app/profile/vite.dev"
+                target="_blank"
+                className="cursor-pointer"
+                rel="noreferrer"
+              >
+                <svg className="button-icon" role="presentation" aria-hidden="true">
                   <use href="/icons.svg#bluesky-icon"></use>
                 </svg>
                 Bluesky

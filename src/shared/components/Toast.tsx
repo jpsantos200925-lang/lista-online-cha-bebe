@@ -30,7 +30,10 @@ function _add(message: string, type: ToastItem['type'], duration = 4000) {
   const id = _nextId++
   _items = [..._items, { id, message, type, duration }]
   _notify()
-  _timers.set(id, setTimeout(() => _remove(id), duration))
+  _timers.set(
+    id,
+    setTimeout(() => _remove(id), duration)
+  )
 }
 
 export const toast = {
@@ -47,7 +50,15 @@ function ErrorIcon() {
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <line x1="7.5" y1="6" x2="7.5" y2="9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <line
+        x1="7.5"
+        y1="6"
+        x2="7.5"
+        y2="9"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
       <circle cx="7.5" cy="10.5" r="0.7" fill="currentColor" />
     </svg>
   )
@@ -86,10 +97,7 @@ function ToastItemComponent({
   const isError = item.type === 'error'
 
   return (
-    <div
-      role="alert"
-      className={`${styles.toast} ${isError ? styles.error : styles.success}`}
-    >
+    <div role="alert" className={`${styles.toast} ${isError ? styles.error : styles.success}`}>
       <span className={`${styles.icon} ${isError ? styles.iconError : styles.iconSuccess}`}>
         {isError ? <ErrorIcon /> : <SuccessIcon />}
       </span>
@@ -98,13 +106,15 @@ function ToastItemComponent({
       </div>
       <button
         type="button"
-        className={styles.close}
+        className={`${styles.close} cursor-pointer`}
         onClick={() => onDismiss(item.id)}
         aria-label="Fechar notificação"
       >
         <CloseIcon />
       </button>
-      <div className={`${styles.progress} ${isError ? styles.progressError : styles.progressSuccess}`} />
+      <div
+        className={`${styles.progress} ${isError ? styles.progressError : styles.progressSuccess}`}
+      />
     </div>
   )
 }

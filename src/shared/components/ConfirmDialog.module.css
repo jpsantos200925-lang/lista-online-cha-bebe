@@ -14,7 +14,7 @@
 .dialog {
   width: 100%;
   max-width: 340px;
-  background: #161616;
+  background: #181824;
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: var(--radius);
   padding: 24px;
@@ -28,7 +28,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--color-red) 12%, #1e1e1e);
+  background: color-mix(in srgb, var(--color-red) 12%, #181824);
   border: 1px solid color-mix(in srgb, var(--color-red) 28%, transparent);
   display: flex;
   align-items: center;
@@ -85,7 +85,7 @@
   border: none;
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--color-red) 80%, #1a0000) 0%,
+    color-mix(in srgb, var(--color-red) 80%, #7f0f0f) 0%,
     var(--color-red) 100%
   );
   color: #fff;

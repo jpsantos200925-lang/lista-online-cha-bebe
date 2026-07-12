@@ -1,6 +1,6 @@
-insert into storage.buckets (id, name)
-values ('gift-photos', 'gift-photos')
-on conflict (id) do nothing;
+insert into storage.buckets (id, name, public)
+values ('gift-photos', 'gift-photos', true)
+on conflict (id) do update set public = true;
 
 -- Admin can upload gift photos
 create policy "Admin pode fazer upload de fotos de presentes"

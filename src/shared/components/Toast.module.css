@@ -42,10 +42,10 @@
 .error {
   background: linear-gradient(
     105deg,
-    color-mix(in srgb, var(--color-red) 10%, #181818) 0%,
-    #141414 60%
+    color-mix(in srgb, var(--color-red) 10%, #0f0f14) 0%,
+    #181824 60%
   );
-  border-color: color-mix(in srgb, var(--color-red) 22%, #222);
+  border-color: color-mix(in srgb, var(--color-red) 22%, #c4b5fd);
   border-left-color: var(--color-red);
   box-shadow:
     -4px 0 16px color-mix(in srgb, var(--color-red) 18%, transparent),
@@ -55,10 +55,10 @@
 .success {
   background: linear-gradient(
     105deg,
-    color-mix(in srgb, var(--color-green) 10%, #181818) 0%,
-    #141414 60%
+    color-mix(in srgb, var(--color-green) 10%, #0f0f14) 0%,
+    #181824 60%
   );
-  border-color: color-mix(in srgb, var(--color-green) 22%, #222);
+  border-color: color-mix(in srgb, var(--color-green) 22%, #c4b5fd);
   border-left-color: var(--color-green);
   box-shadow:
     -4px 0 16px color-mix(in srgb, var(--color-green) 18%, transparent),

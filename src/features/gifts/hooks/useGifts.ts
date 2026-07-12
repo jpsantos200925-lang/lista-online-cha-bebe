@@ -24,10 +24,17 @@ export function useGifts() {
     fetchGifts()
   }, [])
 
-  const createGift = async (gift: { name: string; total_quantity: number; photo_url?: string }) => {
+  const createGift = async (gift: {
+    name: string
+    total_quantity: number
+    category?: string
+    description?: string
+    price?: number
+    photo_file?: File | FileList
+  }) => {
     try {
       const newGift = await giftsService.createGift(gift)
-      setGifts((prev) => [newGift, ...prev])
+      setGifts(prev => [newGift, ...prev])
       return newGift
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to create gift'
@@ -36,10 +43,20 @@ export function useGifts() {
     }
   }
 
-  const updateGift = async (id: string, updates: { name?: string; total_quantity?: number; photo_url?: string }) => {
+  const updateGift = async (
+    id: string,
+    updates: {
+      name?: string
+      total_quantity?: number
+      category?: string
+      description?: string
+      price?: number
+      photo_file?: File | FileList
+    }
+  ) => {
     try {
       const updated = await giftsService.updateGift(id, updates)
-      setGifts((prev) => prev.map((g) => (g.id === id ? updated : g)))
+      setGifts(prev => prev.map(g => (g.id === id ? updated : g)))
       return updated
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to update gift'
@@ -51,7 +68,7 @@ export function useGifts() {
   const deleteGift = async (id: string) => {
     try {
       await giftsService.deleteGift(id)
-      setGifts((prev) => prev.filter((g) => g.id !== id))
+      setGifts(prev => prev.filter(g => g.id !== id))
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to delete gift'
       setError(message)

@@ -17,10 +17,10 @@ create policy "Público lê o catálogo de presentes"
   on gifts for select
   using (true);
 
--- Only the owning admin manages their gifts
-create policy "Admin cria seus presentes"
+-- Authenticated users can create gifts
+create policy "Authenticated users can insert gifts"
   on gifts for insert to authenticated
-  with check (user_id = auth.uid());
+  with check (true);
 
 create policy "Admin edita seus presentes"
   on gifts for update to authenticated

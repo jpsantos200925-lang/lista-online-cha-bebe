@@ -45,7 +45,7 @@ export function ConfirmDialog({
   }, [onCancel])
 
   return (
-    <div className={styles.overlay} onClick={onCancel}>
+    <div className={`${styles.overlay} cursor-pointer`} onClick={onCancel}>
       <div
         className={styles.dialog}
         role="dialog"
