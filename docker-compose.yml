@@ -14,9 +14,6 @@ services:
       - /app/node_modules
     env_file:
       - .env
-    environment:
-      VITE_SUPABASE_URL: http://localhost:54321
-      VITE_SUPABASE_ANON_KEY: ${ANON_KEY}
     depends_on:
       kong:
         condition: service_healthy
@@ -36,15 +33,6 @@ services:
       - ./supabase/kong.yml:/var/lib/kong/kong.yml:ro
     env_file:
       - .env
-    environment:
-      KONG_DATABASE: "off"
-      KONG_DECLARATIVE_CONFIG: /var/lib/kong/kong.yml
-      KONG_DNS_ORDER: LAST,A,CNAME
-      KONG_PLUGINS: request-transformer,cors,key-auth,acl,jwt
-      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
-      KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
-      ANON_KEY: ${ANON_KEY}
-      SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
     healthcheck:
       test: ["CMD", "kong", "health"]
       interval: 10s
@@ -65,9 +53,8 @@ services:
       - db_data:/var/lib/postgresql/data
       - ./supabase/zz-schema.sql:/docker-entrypoint-initdb.d/zz-schema.sql:ro
       - ./supabase/roles.sql:/etc/postgresql.schema.sql:ro
-    environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      POSTGRES_DB: postgres
+    env_file:
+      - .env
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
@@ -87,25 +74,6 @@ services:
         condition: service_healthy
     env_file:
       - .env
-    environment:
-      GOTRUE_API_HOST: "0.0.0.0"
-      GOTRUE_API_PORT: 9999
-      API_EXTERNAL_URL: http://localhost:54321
-      GOTRUE_DB_DRIVER: postgres
-      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres
-      GOTRUE_SITE_URL: http://localhost:5173
-      GOTRUE_URI_ALLOW_LIST: "*"
-      GOTRUE_DISABLE_SIGNUP: "false"
-      GOTRUE_JWT_ADMIN_ROLES: service_role
-      GOTRUE_JWT_AUD: authenticated
-      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
-      GOTRUE_JWT_EXP: 3600
-      GOTRUE_JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-token-with-at-least-32-characters-long}
-      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
-      GOTRUE_MAILER_AUTOCONFIRM: "true"   # sem e-mail de confirmação no local
-      GOTRUE_SMTP_ADMIN_EMAIL: admin@localhost
-      GOTRUE_SMTP_HOST: ""
-      GOTRUE_SMTP_PORT: 587
     networks:
       - supabase
 
@@ -120,14 +88,6 @@ services:
         condition: service_healthy
     env_file:
       - .env
-    environment:
-      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres
-      PGRST_DB_SCHEMAS: public,storage,graphql_public
-      PGRST_DB_ANON_ROLE: anon
-      PGRST_JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-token-with-at-least-32-characters-long}
-      PGRST_DB_USE_LEGACY_GUCS: "false"
-      PGRST_APP_SETTINGS_JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-token-with-at-least-32-characters-long}
-      PGRST_APP_SETTINGS_JWT_EXP: 3600
     networks:
       - supabase
 
@@ -142,22 +102,6 @@ services:
         condition: service_healthy
     env_file:
       - .env
-    environment:
-      PORT: 4000
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_USER: supabase_admin
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-      DB_NAME: postgres
-      DB_AFTER_CONNECT_QUERY: "SET search_path TO _realtime"
-      DB_ENC_KEY: supabaserealtime
-      API_JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-token-with-at-least-32-characters-long}
-      FLY_ALLOC_ID: fly123
-      FLY_APP_NAME: realtime-dev
-      SECRET_KEY_BASE: UpNVntn3cDxHJpq99YMc1T1AQgQpc8kfYTuRgBiYa15BLrx8etQoXz3gZv1/u2oq
-      ERL_AFLAGS: -proto_dist inet_tcp
-      ENABLE_TAILSCALE: "false"
-      DNS_NODES: "''"
     command:
       - sh
       - -c
@@ -176,13 +120,6 @@ services:
         condition: service_healthy
     env_file:
       - .env
-    environment:
-      PG_META_PORT: 8080
-      PG_META_DB_HOST: db
-      PG_META_DB_PORT: 5432
-      PG_META_DB_NAME: postgres
-      PG_META_DB_USER: supabase_admin
-      PG_META_DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     networks:
       - supabase
 
@@ -196,13 +133,6 @@ services:
       - ./supabase/functions:/home/deno/functions:ro
     env_file:
       - .env
-    environment:
-      SUPABASE_URL: http://kong:8000
-      SUPABASE_ANON_KEY: ${ANON_KEY}
-      SUPABASE_SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
-      SUPABASE_DB_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres
-      ML_ACCESS_TOKEN: ${ML_ACCESS_TOKEN}
-      VERIFY_JWT: "false"
     command:
       - start
       - --main-service
@@ -227,9 +157,6 @@ services:
     env_file:
       - .env
     entrypoint: ["/bin/sh", "/seed.sh"]
-    environment:
-      SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     networks:
       - supabase
 
