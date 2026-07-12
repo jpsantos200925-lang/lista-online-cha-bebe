@@ -1,20 +1,5 @@
 version: "3.8"
 
-###############################################################################
-# Carrega variáveis do arquivo .env
-###############################################################################
-env_file:
-  - .env
-
-###############################################################################
-# Variáveis comuns reutilizadas em vários serviços
-###############################################################################
-x-supabase-env: &supabase-env
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-  JWT_SECRET: ${JWT_SECRET:-your-super-secret-jwt-token-with-at-least-32-characters-long}
-  ANON_KEY: ${ANON_KEY}
-  SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
-
 services:
 
   ##############################################################################
@@ -27,6 +12,8 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+    env_file:
+      - .env
     environment:
       VITE_SUPABASE_URL: http://localhost:54321
       VITE_SUPABASE_ANON_KEY: ${ANON_KEY}
@@ -47,6 +34,8 @@ services:
       - "54322:8443"   # API TLS (opcional local)
     volumes:
       - ./supabase/kong.yml:/var/lib/kong/kong.yml:ro
+    env_file:
+      - .env
     environment:
       KONG_DATABASE: "off"
       KONG_DECLARATIVE_CONFIG: /var/lib/kong/kong.yml
@@ -96,6 +85,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
       GOTRUE_API_HOST: "0.0.0.0"
       GOTRUE_API_PORT: 9999
@@ -127,6 +118,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
       PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD:-postgres}@db:5432/postgres
       PGRST_DB_SCHEMAS: public,storage,graphql_public
@@ -147,6 +140,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
       PORT: 4000
       DB_HOST: db
@@ -179,6 +174,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
       PG_META_PORT: 8080
       PG_META_DB_HOST: db
@@ -197,6 +194,8 @@ services:
     restart: unless-stopped
     volumes:
       - ./supabase/functions:/home/deno/functions:ro
+    env_file:
+      - .env
     environment:
       SUPABASE_URL: http://kong:8000
       SUPABASE_ANON_KEY: ${ANON_KEY}
@@ -225,6 +224,8 @@ services:
       - realtime
     volumes:
       - ./supabase/seed.sh:/seed.sh:ro
+    env_file:
+      - .env
     entrypoint: ["/bin/sh", "/seed.sh"]
     environment:
       SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
