@@ -6,12 +6,14 @@ export interface UseGuestIdentityResult {
   guestToken: string | null
   hasSelection: boolean | undefined
   guestName: string | null
+  giftId: string | null
 }
 
 export function useGuestIdentity(): UseGuestIdentityResult {
   const [guestToken, setGuestToken] = useState<string | null>(null)
   const [hasSelection, setHasSelection] = useState<boolean | undefined>(undefined)
   const [guestName, setGuestName] = useState<string | null>(null)
+  const [giftId, setGiftId] = useState<string | null>(null)
 
   useEffect(() => {
     const initToken = getOrCreateGuestToken()
@@ -31,6 +33,7 @@ export function useGuestIdentity(): UseGuestIdentityResult {
       if (data) {
         setHasSelection(true)
         setGuestName(data.guest_name)
+        setGiftId(data.gift_id)
       } else {
         setHasSelection(false)
       }
@@ -43,5 +46,6 @@ export function useGuestIdentity(): UseGuestIdentityResult {
     guestToken,
     hasSelection,
     guestName,
+    giftId,
   }
 }

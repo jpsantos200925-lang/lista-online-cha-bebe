@@ -15,7 +15,7 @@ import babyPhotoImg from '@/assets/baby-photo.png'
 
 export default function GiftSelection() {
   const navigate = useNavigate()
-  const { guestToken, hasSelection, guestName } = useGuestIdentity()
+  const { guestToken, hasSelection, guestName, giftId } = useGuestIdentity()
   const { gifts, loading } = usePublicGifts()
   const { isFavorite, toggleFavorite } = useFavorites()
   const [selectedCategory, setSelectedCategory] = useState('todos')
@@ -43,9 +43,7 @@ export default function GiftSelection() {
 
   // If guest already has a selection, show only the confirmation
   if (hasSelection && guestName) {
-    const confirmedGift = gifts.find(
-      g => g.remaining_quantity === (gifts.find(f => f.name === g.name)?.remaining_quantity ?? 0)
-    )
+    const confirmedGift = gifts.find(g => g.id === giftId)
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#0f0f14] to-[#181824] p-4">
         <div className="max-w-2xl mx-auto py-12">
